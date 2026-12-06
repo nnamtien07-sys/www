@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Lật Thẻ - Memory Game</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: linear-gradient(180deg, #fbf7ee 0%, #ede4d3 100%);
+            border-radius: 16px;
+            padding: 24px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 520px;
+            width: 100%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .score-board {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 26px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .btn-restart {
+            background-color: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-restart:hover {
+            background-color: #1b5e20;
+            transform: scale(1.03);
+        }
+
+        .btn-restart:active {
+            transform: scale(0.98);
+        }
+
+        /* Lưới 4 cột x 3 hàng */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            perspective: 1000px;
+        }
+
+        /* Thẻ bài */
+        .card {
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            position: relative;
+            user-select: none;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Trạng thái lật */
+        .card.flipped .card-inner,
+        .card.matched .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+        }
+
+        /* Mặt sau (úp) - Họa tiết cầu vồng giống hệt hình bài tập */
+        .card-back {
+            background: repeating-linear-gradient(
+                -45deg,
+                #e52d27 0px, #e52d27 7px,
+                #ff9900 7px, #ff9900 14px,
+                #ffe600 14px, #ffe600 21px,
+                #2ecc71 21px, #2ecc71 28px,
+                #00b4d8 28px, #00b4d8 35px,
+                #0077b6 35px, #0077b6 42px,
+                #8338ec 42px, #8338ec 49px
+            );
+            cursor: pointer;
+        }
+
+        .card:hover:not(.flipped):not(.matched) .card-inner {
+            transform: scale(1.04);
+        }
+
+        /* Mặt trước (ngửa) */
+        .card-front {
+            background-color: #ffffff;
+            font-size: 38px;
+            transform: rotateY(180deg);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Thẻ đã khớp */
+        .card.matched .card-inner {
+            box-shadow: 0 0 12px #4caf50;
+            border-color: #4caf50;
+        }
+
+        /* Thông báo chiến thắng */
+        .win-message {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            border: 1px solid #c8e6c9;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- Phần tiêu đề và điểm số -->
+        <div class="header">
+            <div class="score-board">Score: <span id="score">0</span></div>
+            <button class="btn-restart" id="btn-restart">Chơi lại</button>
+        </div>
+
+        <!-- Lưới 12 thẻ (4x3) -->
+        <div class="grid-cards" id="grid-cards">
+            <!-- Thẻ sẽ được sinh tự động bằng JavaScript -->
+        </div>
+
+        <!-- Thông báo khi hoàn thành game -->
+        <div class="win-message" id="win-message">
+            🎉 Chúc mừng bạn đã chiến thắng!
+        </div>
+    </div>
+
+    <!-- Nhúng file logic JavaScript -->
+    <script src="bkt.js"></script>
+</body>
+</html>

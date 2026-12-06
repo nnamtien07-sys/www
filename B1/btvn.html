@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Câu 2: Biến & Kiểu dữ liệu</title>
+</head>
+<body>
+  <h3>Mở Console (F12) để xem kết quả.</h3>
+
+  <script>
+    // 1. Khai báo biến String: nối chuỗi, cắt chuỗi (substring), độ dài
+    let str = "Học lập trình JavaScript";
+    let joinedStr = str + " cùng HTML";
+    let subStr = str.substring(4, 13); // "lập trình"
+    console.log("Nối chuỗi:", joinedStr);
+    console.log("Cắt chuỗi (substring):", subStr);
+    console.log("Độ dài chuỗi:", str.length);
+
+    // 2. Nhập chuỗi từ người dùng và in hoa
+    let userStr = prompt("Nhập một chuỗi bất kỳ:") || "";
+    console.log("Chuỗi in hoa:", userStr.toUpperCase());
+
+    // 3. Khai báo tên (String) & tuổi (Number), in thông báo
+    let x = "Tiến";
+    let y = 18;
+    console.log(`Tên bạn là ${x} và bạn ${y} tuổi.`);
+
+    // 4. Nhập một câu từ người dùng, đếm số ký tự và in độ dài
+    let sentence = prompt("Nhập một câu:") || "";
+    console.log(`Số ký tự trong câu / Độ dài câu: ${sentence.length}`);
+  </script>
+</body>
+</html>
+```[cite: 6]
